@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Youssef BEN LETAIFA — Portfolio (Fixed)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Professional portfolio for Youssef BEN LETAIFA — Software Engineering, AI, Cybersecurity, Healthcare." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --page-bg:#f6f9fb;
+      --white:#ffffff;
+      --muted:#6b7280;
+      --text:#0f1724;
+      --accent-1:#0ea5ff;
+      --accent-2:#2bb7ff;
+      --card-border:#e6eef6;
+      --card-shadow:0 10px 30px rgba(15,23,42,0.06);
+      --radius:12px;
+      --max:1200px;
+      --header-h:72px;
+      --hover-tint: rgba(14,165,255,0.06);
+      --focus: rgba(14,165,164,0.12);
+    }
+
+    /* Reset & base */
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; padding:0}
+    body{
+      font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+      background:var(--page-bg);
+      color:var(--text);
+      padding-top:var(--header-h);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    a{ color:var(--accent-1); text-decoration:none }
+    a:hover{text-decoration:underline}
+
+    /* Fixed header */
+    header{
+      position:fixed; top:0; left:0; right:0; height:var(--header-h);
+      display:flex; align-items:center; z-index:140;
+      background:rgba(255,255,255,0.98); border-bottom:1px solid var(--card-border);
+      backdrop-filter:blur(6px);
+    }
+    .nav{ width:100%; max-width:var(--max); margin:0 auto; padding:10px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand{ display:flex; gap:12px; align-items:center; cursor:pointer; }
+    .brand img{ width:44px; height:44px; border-radius:10px; object-fit:cover; border:1px solid var(--card-border); }
+    .brand .name{ font-weight:700; font-family:"Poppins",Inter; font-size:14px; }
+    .nav-links{ display:flex; gap:14px; }
+    .nav-links a{ padding:8px 10px; border-radius:8px; font-weight:600; color:var(--muted); text-decoration:none; transition:all .14s; }
+    .nav-links a.active{ color:var(--text); background:var(--white); box-shadow:0 8px 30px rgba(15,23,42,0.06); transform:translateY(-2px); }
+    .nav-links a:hover{ color:var(--accent-1); transform:translateY(-1px); }
+
+    .cta{ display:flex; gap:10px; align-items:center; }
+    .btn{ background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:#fff; padding:10px 14px; border-radius:10px; border:none; font-weight:700; cursor:pointer; box-shadow:0 10px 30px rgba(43,183,255,0.12); }
+    .btn.ghost{ background:transparent; border:1px solid var(--card-border); color:var(--text); box-shadow:none; }
+
+    /* Main layout */
+    main{ max-width:var(--max); margin:22px auto; padding:0 20px 80px; }
+
+    /* Sections: each is an independent block (clearly separated) */
+    .section{
+      margin-top:28px;
+      padding:34px 20px;
+      border-radius:10px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.96));
+      box-shadow:0 6px 26px rgba(8,12,20,0.03);
+      border:1px solid transparent;
+    }
+    .section + .section{ margin-top:34px; border-top:1px solid #eef6fb; }
+    .section-heading{ text-align:center; margin-bottom:18px; }
+    .section-heading h2{ margin:0; font-family:"Poppins",Inter; font-size:28px; }
+    .section-heading p{ margin:8px 0 0; color:var(--muted); }
+
+    /* Hero */
+    .hero{ display:flex; gap:28px; align-items:center; justify-content:space-between; }
+    .hero-left{ flex:1 1 560px; }
+    .badge{ display:inline-block; padding:6px 12px; background:#f1f8ff; color:var(--muted); border-radius:999px; font-weight:600; font-size:13px; border:1px solid var(--card-border); }
+    .title{ margin:8px 0; font-family:"Poppins", Inter; font-size:44px; font-weight:700; line-height:1; background:linear-gradient(90deg,#1597ff,#2bb7ff); -webkit-background-clip:text; color:transparent; }
+    .subtitle{ color:var(--muted); margin:0 0 14px 0; }
+    .chip-row{ display:flex; gap:12px; flex-wrap:wrap; margin:12px 0; }
+    .chip{ padding:8px 12px; border-radius:999px; background:var(--white); border:1px solid var(--card-border); color:var(--muted); font-weight:700; }
+
+    .avatar-panel{ width:220px; display:flex; align-items:center; justify-content:center; }
+    .avatar{ width:160px; height:160px; border-radius:12px; object-fit:cover; border:1px solid var(--card-border); box-shadow:var(--card-shadow); }
+
+    /* About grid */
+    .about-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:12px; }
+    .info-card{ background:var(--white); border-radius:10px; padding:18px; border:1px solid var(--card-border); box-shadow:var(--card-shadow); }
+    .info-card h4{ margin:0 0 8px 0; font-size:16px; }
+    .info-card p{ margin:0; color:var(--muted); font-size:14px; }
+
+    /* Skills */
+    .skills-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:18px; }
+    .skill-card{ background:var(--white); border-radius:10px; padding:16px; border:1px solid var(--card-border); box-shadow: 0 8px 26px rgba(15,23,42,0.03); display:flex; flex-direction:column; transition:all .15s ease; }
+    .skill-card:hover{ background: var(--hover-tint); border-color:var(--accent-1); transform:translateY(-6px); box-shadow: 0 18px 44px rgba(14,165,255,0.06); }
+    .skill-card h5{ margin:0 0 10px 0; }
+    .skill-tags{ display:flex; flex-wrap:wrap; gap:10px; margin-top:auto; }
+    .skill-tag{ padding:6px 10px; border-radius:999px; background:#fff; border:1px solid #e6f3ff; color:var(--muted); font-weight:700; }
+
+    /* Certifications: grid with equal-height cards */
+    .cert-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:18px;
+      align-items:start;
+      grid-auto-rows: 1fr; /* ensure equal heights */
+    }
+    .cert-card{
+      background:var(--white); border-radius:12px; padding:18px; border:1px solid var(--card-border);
+      box-shadow:var(--card-shadow); display:flex; flex-direction:column; transition:all .15s ease;
+    }
+    .cert-card:hover{
+      transform:translateY(-8px);
+      border-color:var(--accent-1);
+      box-shadow:0 22px 60px rgba(14,165,255,0.08);
+      background:linear-gradient(180deg, rgba(240,250,255,0.9), var(--white));
+    }
+    .cert-card h4{ margin:0 0 12px 0; font-size:16px; }
+    .cert-list{ display:flex; flex-direction:column; gap:12px; margin-top:6px; flex:1 1 auto; }
+    .cert-entry{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:8px 0; border-top:1px solid #f3f9ff; }
+    .cert-entry:first-child{ border-top:0; padding-top:0; }
+    .cert-title{ font-weight:700; }
+    .cert-org{ color:var(--muted); font-size:13px; margin-top:6px; }
+    .cert-year{ background:#f1f9ff; color:var(--accent-1); padding:6px 10px; border-radius:999px; font-weight:700; font-size:13px; border:1px solid #e2f4ff; white-space:nowrap; }
+
+    /* Projects (equal cards) */
+    .projects-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:18px; align-items:stretch; grid-auto-rows:1fr; }
+    .project-card{ background:var(--white); border-radius:12px; padding:18px; border:1px solid var(--card-border); box-shadow:var(--card-shadow);
+      display:flex; flex-direction:column; transition:all .16s ease; }
+    .project-card:hover{ transform:translateY(-8px); box-shadow:0 22px 60px rgba(14,165,255,0.08); border-color:var(--accent-1); background:linear-gradient(180deg, rgba(240,250,255,0.9), var(--white)); }
+    .project-top{ display:flex; gap:12px; align-items:flex-start; }
+    .project-logo{ width:64px; height:64px; border-radius:8px; background:#f3fafc; border:1px solid #e8f6ff; display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--accent-1); flex-shrink:0; }
+    .project-title{ font-weight:800; margin:0; font-size:16px; }
+    .project-meta{ color:var(--muted); font-size:13px; margin-top:6px; }
+    .project-desc{ margin-top:12px; color:var(--muted); font-size:14px; flex:1 1 auto; min-height:84px; }
+    .project-tags{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+    .project-tag{ background:#fbfdff; border:1px solid #e6f7ff; color:var(--muted); padding:6px 10px; border-radius:999px; font-weight:700; font-size:13px; }
+    .project-footer{ margin-top:14px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+
+    /* Connect - improved and stable */
+    .connect-grid{ display:grid; grid-template-columns:1fr 420px; gap:20px; align-items:start; margin-top:18px; }
+    .contact-card{ background:var(--white); border-radius:12px; padding:16px; border:1px solid var(--card-border); box-shadow:var(--card-shadow); display:flex; flex-direction:column; min-height:260px; }
+    .contact-row{ display:flex; gap:12px; align-items:center; padding:12px; border-radius:10px; background:#fbfdff; border:1px solid #f1f6fb; }
+    .contact-row svg{ width:22px; height:22px; color:var(--accent-1); flex-shrink:0; }
+    .meta .label{ font-weight:700; color:var(--text); }
+    .meta .value{ color:var(--muted); font-size:13px; margin-top:4px; word-break:break-word; }
+
+    .collab-card{ background:linear-gradient(90deg,var(--accent-2),var(--accent-1)); color:white; border-radius:12px; padding:18px; min-height:260px; box-shadow:0 18px 44px rgba(43,183,255,0.12); display:flex; flex-direction:column; }
+    .collab-tags{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+    .collab-tag{ background:rgba(255,255,255,0.12); color:#fff; padding:8px 12px; border-radius:999px; font-weight:700; font-size:13px; transition:background .12s, transform .12s; cursor:default; }
+    .collab-tag:hover{ background:rgba(255,255,255,0.22); transform:translateY(-4px); cursor:pointer; }
+
+    .small-card{ margin-top:12px;padding:14px;border-radius:12px;background:var(--white);border:1px solid var(--card-border);box-shadow:var(--card-shadow); min-height:120px; display:flex; flex-direction:column; justify-content:space-between; }
+    .send-btn{ display:inline-flex; align-items:center; gap:10px; background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:#fff; padding:12px 16px; border-radius:10px; border:none; font-weight:700; cursor:pointer; transition: box-shadow .12s, transform .08s; }
+    .send-btn:hover{ transform:translateY(-3px); box-shadow:0 18px 36px rgba(14,165,255,0.10); }
+
+    footer{ margin-top:40px; color:var(--muted); text-align:center; padding-bottom:20px; }
+
+    /* Responsive */
+    @media (max-width:1100px){
+      .skills-grid{ grid-template-columns:repeat(3,1fr) }
+      .projects-grid{ grid-template-columns: repeat(2,1fr) }
+      .cert-grid{ grid-template-columns: repeat(2,1fr) }
+      .connect-grid{ grid-template-columns:1fr }
+      .about-grid{ grid-template-columns:1fr }
+    }
+    @media (max-width:820px){
+      .hero{ flex-direction:column; align-items:flex-start; }
+      .avatar-panel{ order:3; }
+      .nav-links{ display:none; }
+    }
+    @media (max-width:480px){
+      .projects-grid{ grid-template-columns:1fr }
+      .cert-grid{ grid-template-columns:1fr }
+      .title{ font-size:28px }
+      .chip{ font-size:13px; padding:8px 10px; }
+    }
+
+    /* Accessibility focus */
+    .project-card:focus, .cert-card:focus, .skill-card:focus, .contact-card:focus, .collab-card:focus { outline:3px solid var(--focus); outline-offset:2px; border-radius:10px; }
+  </style>
+</head>
+<body>
+  <a href="#main" style="position:absolute;left:-9999px;top:auto;" class="skip-link">Skip to content</a>
+
+  <header>
+    <div class="nav" role="navigation" aria-label="Main navigation">
+      <div class="brand" onclick="scrollToTop()">
+        <img id="brand-photo" src="photo.png" alt="Youssef photo" />
+        <div>
+          <div class="name">Youssef BEN LETAIFA</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px;">Software Engineer • AI & Cybersecurity</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#certs">Certifications</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="cta">
+        <button class="btn" onclick="scrollToSection('work')">View My Work</button>
+        <button class="btn ghost" onclick="scrollToSection('contact')">Get In Touch</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="hero" class="section" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="hero-left">
+          <div class="badge">Available for Projects</div>
+          <h1 id="hero-title" class="title">Youssef BEN LETAIFA</h1>
+          <div class="subtitle">Software Engineering | AI & Cybersecurity Enthusiast | Innovator | Problem Solver</div>
+
+          <div class="chip-row" id="hero-chips" aria-hidden="false"></div>
+
+          <div style="margin-top:8px;">
+            <button class="btn" onclick="scrollToSection('work')">View My Work</button>
+            <button class="btn ghost" onclick="scrollToSection('contact')">Get In Touch</button>
+          </div>
+        </div>
+
+        <div class="avatar-panel">
+          <img class="avatar" src="photo.png" alt="Youssef portrait (photo.png)" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section" aria-labelledby="about-head">
+      <div class="section-heading">
+        <h2 id="about-head">About Me</h2>
+        <p class="muted">Passionate about leveraging technology to create innovative solutions that make a real-world impact</p>
+      </div>
+
+      <div class="about-grid" id="about-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section" aria-labelledby="skills-head">
+      <div class="section-heading">
+        <h2 id="skills-head">Skills & Expertise</h2>
+        <p class="muted">A comprehensive toolkit spanning multiple domains of technology and innovation</p>
+      </div>
+
+      <div class="skills-grid" id="skills-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certs" class="section" aria-labelledby="certs-head">
+      <div class="section-heading">
+        <h2 id="certs-head">Professional Certifications</h2>
+        <p class="muted">Extensive certifications from world-renowned institutions and technology leaders</p>
+      </div>
+
+      <div style="text-align:center;margin-bottom:12px;">
+        <span style="display:inline-block;padding:8px 16px;background:var(--white);border-radius:999px;border:1px solid var(--card-border);font-weight:700;color:var(--muted);">25+ Professional Certifications</span>
+      </div>
+
+      <div id="cert-grid" class="cert-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- WORK / PROJECTS -->
+    <section id="work" class="section" aria-labelledby="work-head">
+      <div class="section-heading">
+        <h2 id="work-head">Selected Projects</h2>
+        <p class="muted">A curated selection of hands-on projects, internships and prototypes</p>
+      </div>
+
+      <div id="projectsGrid" class="projects-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section" aria-labelledby="contact-head">
+      <div class="section-heading">
+        <h2 id="contact-head">Let's Connect</h2>
+        <p class="muted">Ready to collaborate? Reach out — I typically respond within 24 hours.</p>
+      </div>
+
+      <div id="connectGrid" class="connect-grid" role="region" aria-label="Contact and collaboration">
+        <div id="connectLeft">
+          <div id="contactCard" class="contact-card" aria-labelledby="contactCardTitle" tabindex="0">
+            <h3 id="contactCardTitle" style="margin:0 0 12px 0;">Get In Touch</h3>
+
+            <article class="contact-row" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="meta">
+                <div class="label">Email</div>
+                <div class="value"><a id="contactEmail" href="mailto:youssef.benletaifa@intek.u-jendouba.tn">youssef.benletaifa@intek.u-jendouba.tn</a></div>
+              </div>
+            </article>
+
+            <article class="contact-row" aria-label="Phone" style="margin-top:10px;">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92V20a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.86 19.86 0 0 1-3.07-8.63A2 2 0 0 1 4 2h3.08a2 2 0 0 1 2 1.72c.12 1.05.36 2.07.7 3.05a2 2 0 0 1-.45 2.11L8.09 11.91a16 16 0 0 0 6 6l1-1.24a2 2 0 0 1 2.11-.45c.98.34 2 .58 3.05.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="meta">
+                <div class="label">Phone</div>
+                <div class="value" id="contactPhone"> TN +216 92 809 701 </div>
+              </div>
+            </article>
+
+            <article class="contact-row" aria-label="Location" style="margin-top:10px;">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s8-4.35 8-10a8 8 0 1 0-16 0c0 5.65 8 10 8 10z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="meta">
+                <div class="label">Location</div>
+                <div class="value" id="contactLocation">Sousse - Tunisia</div>
+              </div>
+            </article>
+
+            <div style="margin-top:12px;">
+              <h4 style="margin:0 0 8px 0;">Professional Links</h4>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a id="linkedinLink" class="chip" href="https://www.linkedin.com/in/youssefbenletaifa/" target="_blank" rel="noopener">LinkedIn</a>
+                <a id="githubLink" class="chip" href="https://github.com/youssef-ben-letaifa" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="connectRight">
+          <div id="collabCard" class="collab-card" aria-labelledby="collabTitle" tabindex="0">
+            <h3 id="collabTitle" style="margin:0 0 8px 0;">Areas of Collaboration</h3>
+            <p style="margin:0;color:rgba(255,255,255,0.95); font-weight:600;">I work with teams and organizations on projects including:</p>
+            <div id="collabTags" class="collab-tags" style="margin-top:12px;"></div>
+          </div>
+
+          <div id="actionCard" class="small-card" role="region" aria-label="Contact actions" tabindex="0">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:26px;height:26px;color:var(--accent-1)"><path d="M21 15v4a1 1 0 0 1-1 1H8l-5-5V6a1 1 0 0 1 1-1h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><div style="font-weight:700;color:var(--text)">Quick Response</div><div style="font-size:13px;color:var(--muted);margin-top:4px">I typically respond within 24 hours</div></div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:center;margin-top:12px;">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:26px;height:26px;color:#6b7280"><path d="M21 12v6a2 2 0 0 1-2 2H5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 6h10M7 6l3 3M17 6l-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><div style="font-weight:700;color:var(--text)">Schedule a Meeting</div><div style="font-size:13px;color:var(--muted);margin-top:4px">Let's discuss your project in detail</div></div>
+            </div>
+
+            <div style="margin-top:14px;text-align:right;">
+              <button id="sendMessageBtn" class="send-btn" aria-label="Send message">Send Message</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; <span id="year"></span> Youssef BEN LETAIFA · <a href="https://github.com/youssef-ben-letaifa/all-about" target="_blank" rel="noopener">GitHub Repo</a>
+    </footer>
+  </main>
+
+  <script>
+    // ----------------- Data (same dynamic data as before) -----------------
+    const heroChips = ["Software Engineering","AI & Machine Learning","Cybersecurity"];
+    const aboutCards = [
+      {title:"Education & Focus", text:"Software Engineering student with strong foundations in designing and building real-world solutions across AI, embedded systems and medical technology."},
+      {title:"Specialization", text:"Healthcare technology, embedded systems integration, CAD & prototyping, and secure software for critical systems."},
+      {title:"World-Class Certifications", text:"DeepLearning.AI · NVIDIA · Google · IBM · Yale · Autodesk — certifications across AI, data, security, and design."},
+      {title:"Leadership & Community", text:"Media Manager — Club LEO Acropolis el Kef; Founder & Social Media Manager — BioMed Engineering Club."}
+    ];
+
+    const skills = [
+      {title:"Software Development", tags:["Python","JavaScript","Java","C++","React","Node.js"]},
+      {title:"Artificial Intelligence", tags:["Machine Learning","Deep Learning","Neural Networks","Computer Vision","NLP"]},
+      {title:"Hardware & Embedded", tags:["Raspberry Pi","Embedded Systems","GPIO","Hardware Integration"]},
+      {title:"CAD & 3D", tags:["AutoCAD","Fusion 360","Inventor","3D Modeling"]},
+      {title:"Data & Analytics", tags:["Data Analysis","Big Data","Data Visualization","SQL"]},
+      {title:"Cybersecurity", tags:["Network Security","Threat Analysis","Security Protocols"]},
+      {title:"Web & DevOps", tags:["Frontend","Backend","API Design","Nginx","Flask"]}
+    ];
+
+    const certGroups = [
+      {
+        title:"AI & Deep Learning",
+        items:[
+          {title:"ACP: Agent Communication Protocol", org:"DeepLearning.AI", year:"2025"},
+          {title:"Attention in Transformers: PyTorch", org:"DeepLearning.AI", year:"2025"},
+          {title:"Deep Learning & Neural Networks with Keras", org:"IBM", year:"2024"},
+          {title:"Deep Learning with PyTorch: GAN", org:"Coursera", year:"2024"},
+          {title:"LangChain for LLM Application Development", org:"DeepLearning.AI", year:"2024"},
+          {title:"Introduction to Generative AI", org:"Google", year:"2024"},
+          {title:"LLMs as Operating Systems: Agent Memory", org:"DeepLearning.AI", year:"2024"}
+        ]
+      },
+      {
+        title:"NVIDIA & Other Technologies",
+        items:[
+          {title:"Develop in Omniverse With Extensions", org:"NVIDIA", year:"2025"},
+          {title:"Disaster Risk Monitoring Using Satellite Imagery", org:"NVIDIA", year:"2025"},
+          {title:"Getting Started with AI on Jetson Nano", org:"NVIDIA", year:"2025"},
+          {title:"Learn OpenUSD: Data Exchange Pipelines", org:"NVIDIA", year:"2025"},
+          {title:"Learn OpenUSD: Using Attributes", org:"NVIDIA", year:"2025"}
+        ]
+      },
+      {
+        title:"Cybersecurity & Data",
+        items:[
+          {title:"Computer Security", org:"University of London", year:"2024"},
+          {title:"Cybersecurity Professional", org:"Google", year:"2024"},
+          {title:"Google Analytics Certification", org:"Google", year:"2025"},
+          {title:"Data Analytics", org:"IBM", year:"2024"},
+          {title:"AWS Multi-Tier VPC Architecture", org:"Coursera", year:"2024"}
+        ]
+      },
+      {
+        title:"Healthcare & Design",
+        items:[
+          {title:"Medical Software", org:"Yale University", year:"2024"},
+          {title:"Foundations of Healthcare Systems Engineering", org:"Johns Hopkins University", year:"2024"},
+          {title:"Biomedical Visualisation", org:"University of Glasgow", year:"2024"},
+          {title:"Implant Dentistry", org:"University of Hong Kong", year:"2024"}
+        ]
+      },
+      {
+        title:"CAD & Embedded Systems",
+        items:[
+          {title:"AutoCAD Professional: Design and Drafting", org:"Autodesk", year:"2024"},
+          {title:"Embedded Software and Hardware Architecture", org:"University of Colorado Boulder", year:"2024"}
+        ]
+      }
+    ];
+
+    const projects = [
+      {
+        id:"hgr-or",
+        title:"HGR-Based Multimodal Medical Data Integration and Interaction System for the O.R",
+        date:"Jul 2025 - Aug 2025",
+        assoc:"National Engineering School of Sousse (ENISo)",
+        desc:`Gesture-Controlled Operating Room Interface System enabling touchless control of surgical equipment. Built on Raspberry Pi 5 with an RGB camera and Leap Motion to capture depth and skeletal data; uses a pre-trained gesture recognition model (TensorFlow/TFLite) and a Flask web interface with GPIO hardware control. Focus: hygiene, reliability, low-latency controls, and deployment in simulated OR conditions.`,
+        skills:["Raspberry Pi","Embedded Systems","Python","Flask","TensorFlow Lite"],
+        link:"",
+        logoText:"ENISo"
+      },
+      {
+        id:"olivetti",
+        title:"Olivetti Faces Classification — Face Recognition using Olivetti dataset",
+        date:"Jul 2025",
+        assoc:"",
+        desc:`Facial recognition pipeline using scikit-learn and PCA (Eigenfaces), comparing classifiers (SVM, Logistic Regression, LDA). Includes cross-validation, hyperparameter tuning, precision-recall analysis and a modular pipeline for reproducible experiments.`,
+        skills:["Python","AI","Deep Learning","scikit-learn","PCA"],
+        link:"https://github.com/youssef-ben-letaifa/Face-Recognition-Olivetti",
+        logoText:"Faces"
+      },
+      {
+        id:"hack4food",
+        title:"Intelligent platform for Hack4Food V1.0",
+        date:"Apr 2025",
+        assoc:"INTeK - Institut National des Technologies et des sciences du Kef",
+        desc:`Designed and developed an AgriTech platform to support sustainable hackathons: community features, data tools promoting eco-friendly agriculture, and knowledge-sharing modules for farmers and researchers.`,
+        skills:["Front-End Development","Web","Community"],
+        link:"",
+        logoText:"Hack4Food"
+      },
+      {
+        id:"robot-arm",
+        title:"Industrial Robot Arm (3D Design & Simulation)",
+        date:"Mar 2025",
+        assoc:"",
+        desc:`3D design of a simple industrial robot arm in Fusion 360, produced simulations to validate kinematics and structural behavior.`,
+        skills:["Fusion 360","Autodesk Inventor","3D Modeling"],
+        link:"",
+        logoText:"CAD"
+      },
+      {
+        id:"ngram",
+        title:"Next Word Prediction (n-gram)",
+        date:"Mar 2025",
+        assoc:"",
+        desc:`Implemented n-gram next-word predictor using a Kaggle dataset; pipeline involves preprocessing, smoothing, and model optimization to achieve high prediction accuracy.`,
+        skills:["Python","NLP","Machine Learning"],
+        link:"",
+        logoText:"N-gram"
+      },
+      {
+        id:"mini-gpt",
+        title:"Mini GPT AI Agent Model",
+        date:"Feb 2025",
+        assoc:"",
+        desc:`Built a compact GPT-style agent during DeepLearning.AI training: LLM prompt engineering, agent orchestration and tools integration for practical tasks.`,
+        skills:["LLMs","Deep Learning","Custom GPTs"],
+        link:"",
+        logoText:"MiniGPT"
+      }
+    ];
+
+    const collabTags = ["AI & Machine Learning Projects","Cybersecurity Solutions","Healthcare Technology","Software Development","Innovation & Research"];
+
+    // ----------------- Utilities & rendering (stability fixes) -----------------
+
+    const el = (tag, attrs={}, ...children) => {
+      const n = document.createElement(tag);
+      Object.entries(attrs || {}).forEach(([k,v])=>{
+        if(k === "class") n.className = v;
+        else if(k === "html") n.innerHTML = v;
+        else n.setAttribute(k,v);
+      });
+      children.forEach(c => { if(c == null) return; n.append(typeof c === "string" ? document.createTextNode(c) : c); });
+      return n;
+    };
+
+    // Always clear containers before rendering to avoid duplication (stability)
+    function clearAndRender(containerId, renderFn){
+      const container = document.getElementById(containerId);
+      if(!container) return;
+      container.innerHTML = '';
+      renderFn(container);
+    }
+
+    function renderHeroChips(container){
+      heroChips.forEach(t => container.appendChild(el('div',{class:'chip'}, t)));
+    }
+
+    function renderAbout(container){
+      aboutCards.forEach(card => {
+        const node = el('div',{class:'info-card', tabindex:'0'});
+        node.appendChild(el('h4',{}, card.title));
+        node.appendChild(el('p',{}, card.text));
+        container.appendChild(node);
+      });
+    }
+
+    function renderSkills(container){
+      skills.forEach(s=>{
+        const card = el('div',{class:'skill-card', tabindex:'0'});
+        card.appendChild(el('h5',{}, s.title));
+        const tags = el('div',{class:'skill-tags'});
+        s.tags.forEach(t => tags.appendChild(el('div',{class:'skill-tag'}, t)));
+        card.appendChild(tags);
+        container.appendChild(card);
+      });
+    }
+
+    // certs: each group its own card; ensure equal height thanks to grid-auto-rows + flex layout
+    function renderCerts(container){
+      certGroups.forEach(g=>{
+        const card = el('div',{class:'cert-card', tabindex:'0'});
+        card.appendChild(el('h4',{}, g.title));
+        const list = el('div',{class:'cert-list'});
+        g.items.forEach(it=>{
+          const entry = el('div',{class:'cert-entry'});
+          const left = el('div',{}, el('div',{class:'cert-title'}, it.title), el('div',{class:'cert-org'}, it.org));
+          const year = el('div',{class:'cert-year'}, it.year || '');
+          entry.appendChild(left);
+          entry.appendChild(year);
+          list.appendChild(entry);
+        });
+        card.appendChild(list);
+        container.appendChild(card);
+      });
+    }
+
+    function renderProjects(container){
+      projects.forEach(p=>{
+        const card = el('article',{class:'project-card', tabindex:'0', 'aria-labelledby':`proj-${p.id}-title`});
+        const top = el('div',{class:'project-top'});
+        const logo = el('div',{class:'project-logo'}, p.logoText || p.title.slice(0,2));
+        const meta = el('div',{style:'flex:1;'});
+        meta.appendChild(el('h3',{id:`proj-${p.id}-title`, class:'project-title'}, p.title));
+        meta.appendChild(el('div',{class:'project-meta'}, `${p.date}${p.assoc ? ' · ' + p.assoc : ''}`));
+        top.appendChild(logo); top.appendChild(meta);
+        card.appendChild(top);
+
+        const desc = el('div',{class:'project-desc'}, p.desc);
+        card.appendChild(desc);
+
+        const tags = el('div',{class:'project-tags'});
+        (p.skills||[]).forEach(t => tags.appendChild(el('div',{class:'project-tag'}, t)));
+        card.appendChild(tags);
+
+        const footer = el('div',{class:'project-footer'});
+        const left = el('div',{}, el('div',{style:'color:var(--muted);font-size:13px'}, p.assoc || 'Personal/Academic'));
+        const actions = el('div',{class:'project-actions'});
+
+        if(p.link){
+          actions.appendChild(el('a',{class:'btn sm', href:p.link, target:'_blank', rel:'noopener'}, 'View Repo'));
+        }
+        const readBtn = el('button',{class:'btn sm', type:'button'}, 'Read more');
+        readBtn.addEventListener('click', () => toggleProjectInline(card, p));
+        actions.appendChild(readBtn);
+        footer.appendChild(left); footer.appendChild(actions);
+        card.appendChild(footer);
+
+        // hidden expanded container (toggle inline)
+        const expanded = el('div',{class:'project-expanded', style:'display:none;margin-top:12px;color:var(--muted)'});
+        expanded.appendChild(el('div',{}, p.desc));
+        card.appendChild(expanded);
+
+        container.appendChild(card);
+      });
+    }
+
+    function renderCollabTags(container){
+      container.innerHTML = '';
+      collabTags.forEach(t => container.appendChild(el('div',{class:'collab-tag'}, t)));
+    }
+
+    // Toggle inline expand/collapse of project card details
+    function toggleProjectInline(cardNode, project){
+      const expanded = cardNode.querySelector('.project-expanded');
+      if(!expanded) return;
+      const isOpen = expanded.style.display !== 'none';
+      // close other expanded panels
+      document.querySelectorAll('.project-expanded').forEach(n => n.style.display = 'none');
+      if(!isOpen){
+        expanded.style.display = 'block';
+        // scroll to card so user sees expanded content, account for header height
+        const headerH = document.querySelector('header').getBoundingClientRect().height;
+        const top = cardNode.getBoundingClientRect().top + window.scrollY - headerH - 12;
+        window.scrollTo({top, behavior:'smooth'});
+      } else {
+        expanded.style.display = 'none';
+      }
+    }
+
+    // Smooth header-aware scroll
+    function scrollToSection(id){
+      const target = document.getElementById(id);
+      if(!target) return;
+      const headerH = document.querySelector('header').getBoundingClientRect().height;
+      const top = target.getBoundingClientRect().top + window.scrollY - headerH - 12;
+      window.scrollTo({top, behavior:'smooth'});
+    }
+    function scrollToTop(){ window.scrollTo({top:0, behavior:'smooth'}); }
+
+    // IntersectionObserver nav highlight (stable)
+    function activateNavOnScroll(){
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.nav-links a');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const id = entry.target.id;
+          const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+          if(entry.isIntersecting){
+            links.forEach(l => l.classList.remove('active'));
+            if(link) link.classList.add('active');
+          }
+        });
+      }, { threshold: 0.5 });
+      sections.forEach(s => observer.observe(s));
+    }
+
+    // ----------------- Connect fixes: idempotent rendering & stable event binding -----------------
+    function wireConnectActions() {
+      // Send message button: bind once using data attribute guard
+      const sendBtn = document.getElementById('sendMessageBtn');
+      if(sendBtn && !sendBtn.dataset.bound){
+        sendBtn.addEventListener('click', () => {
+          const subject = encodeURIComponent("Project Opportunity");
+          const body = encodeURIComponent("Hi Youssef,%0D%0A%0D%0AI'd like to discuss a project with you.%0D%0A%0D%0ABest regards,");
+          window.location.href = `mailto:youssef.benletaifa@example.com?subject=${subject}&body=${body}`;
+        });
+        sendBtn.dataset.bound = 'true';
+      }
+
+      // Make small action card keyboard-activatable to send a message (Enter)
+      const actionCard = document.getElementById('actionCard');
+      if(actionCard && !actionCard.dataset.bound){
+        actionCard.addEventListener('keydown', (e) => {
+          if(e.key === 'Enter') {
+            const send = document.getElementById('sendMessageBtn');
+            if(send) send.click();
+          }
+        });
+        actionCard.dataset.bound = 'true';
+      }
+
+      // Collab tag click behavior (optional): copy tag or filter - bind once
+      const collabContainer = document.getElementById('collabTags');
+      if(collabContainer && !collabContainer.dataset.bound){
+        collabContainer.addEventListener('click', (e) => {
+          const tag = e.target.closest('.collab-tag');
+          if(!tag) return;
+          // quick visual feedback
+          tag.animate([{ transform: 'translateY(-4px)' }, { transform: 'translateY(0)' }], { duration: 220 });
+          // optional: copy tag text to clipboard for demo
+          if(navigator.clipboard) navigator.clipboard.writeText(tag.textContent).catch(()=>{});
+        });
+        collabContainer.dataset.bound = 'true';
+      }
+    }
+
+    // Initialize and render everything (clear before render to keep stable)
+    (function init(){
+      // set year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // hero chips
+      clearAndRender('hero-chips', renderHeroChips);
+
+      // about
+      clearAndRender('about-grid', renderAbout);
+
+      // skills
+      clearAndRender('skills-grid', renderSkills);
+
+      // certifications
+      clearAndRender('cert-grid', renderCerts);
+
+      // projects
+      clearAndRender('projectsGrid', renderProjects);
+
+      // connect (collab tags + actions)
+      clearAndRender('collabTags', renderCollabTags);
+      wireConnectActions();
+
+      // header nav activation
+      activateNavOnScroll();
+
+      // smooth anchor links with header offset - bind once
+      if(!document.body.dataset.anchorsBound){
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{
+          a.addEventListener('click', function(e){
+            const href = this.getAttribute('href');
+            if(href && href.startsWith('#')){
+              e.preventDefault();
+              const id = href.slice(1);
+              scrollToSection(id);
+            }
+          });
+        });
+        document.body.dataset.anchorsBound = 'true';
+      }
+
+      // make interactive cards keyboard navigable
+      document.querySelectorAll('.project-card, .cert-card, .skill-card, .info-card, .contact-card, .collab-card').forEach(n => {
+        if(!n.hasAttribute('tabindex')) n.setAttribute('tabindex','0');
+      });
+
+      // close expanded project on escape - bind once
+      if(!document.body.dataset.escapeBound){
+        document.addEventListener('keydown', (e) => {
+          if(e.key === 'Escape'){
+            document.querySelectorAll('.project-expanded').forEach(n => n.style.display = 'none');
+          }
+        });
+        document.body.dataset.escapeBound = 'true';
+      }
+    })();
+
+    // Expose helpers globally
+    window.scrollToSection = scrollToSection;
+    window.scrollToTop = scrollToTop;
+  </script>
+</body>
+</html>
